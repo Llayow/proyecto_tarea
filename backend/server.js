@@ -6,7 +6,7 @@ const mysql = require('mysql2/promise');
 
 // 2. CONFIGURACIÓN DE LA CONEXIÓN A MYSQL
 // Creamos un "Pool" de conexiones directas a la base de datos real
-const pool = mysql.createPol({
+const pool = mysql.createPool({
   host: 'localhost',     // Cambiar por 'db' si corre dentro de la red interna de Docker
   user: 'root',
   password: 'root',
@@ -106,7 +106,7 @@ const server = http.createServer(async (req, res) => {
         const [rows] = await pool.query('SELECT author FROM tasks WHERE id = ?', [taskId]);
 
         if (rows.length === 0) {
-          res.writHead(404, { 'Content-Type': 'application/json' });
+          res.writeHead(404, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ status: 'error', message: 'La tarea no existe' }));
           return;
         }
